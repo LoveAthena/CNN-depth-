@@ -42,7 +42,7 @@ class Config:
 
     # 粗网络训练轮数：整个数据集训练15遍
     # 每个epoch有795张图片 ÷ 2(Batch Size) = 398个迭代步数
-    COARSE_EPOCHS=1
+    COARSE_EPOCHS=15
 
     # ========== 细网络参数（需要添加）==========
     FINE_LR = 0.001        # 细网络学习率
