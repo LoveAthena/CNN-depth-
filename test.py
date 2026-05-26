@@ -43,7 +43,7 @@ def main():
     _,test_loader=get_loaders(cfg)
 
     model=DepthEstimationNet().to(device)
-    checkpoint=torch.load('./checkpoints/full_model_epoch_15.pth',map_location=device)
+    checkpoint=torch.load('/mnt/share/NYU_v2_dataset/checkpoint/full_model_epoch_15.pth',map_location=device)
     model.load_state_dict(checkpoint)
     model.eval()
 
@@ -57,16 +57,16 @@ def main():
             metrics=compute_metrics(fine_out,depth)
             metrics_list.append(metrics)
 
-            avg_metrics={k:np.mean([m[k] for m in metrics_list])for k in metrics_list[0].keys()}
+        avg_metrics={k:np.mean([m[k] for m in metrics_list])for k in metrics_list[0].keys()}
 
-            print("\n========== 测试结果 (NYU Depth V2) ==========")
-            print(f"Abs Rel: {avg_metrics['abs_rel']:.4f}")
-            print(f"Sq Rel:  {avg_metrics['sq_rel']:.4f}")
-            print(f"RMSE:{avg_metrics['rsme']:.4f}")
-            print(f"Delta<1.25: {avg_metrics['delta1']:.4f}")
-            print(f"Delta<1.25^2: {avg_metrics['delta2']:.4f}")
-            print(f"Delta<1.25^3: {avg_metrics['delat3']:.4f}")
-            print("===========================================")
+        print("\n========== 测试结果 (NYU Depth V2) ==========")
+        print(f"Abs Rel: {avg_metrics['abs_rel']:.4f}")
+        print(f"Sq Rel:  {avg_metrics['sq_rel']:.4f}")
+        print(f"RMSE:{avg_metrics['rmse']:.4f}")
+        print(f"Delta<1.25: {avg_metrics['delta1']:.4f}")
+        print(f"Delta<1.25^2: {avg_metrics['delta2']:.4f}")
+        print(f"Delta<1.25^3: {avg_metrics['delta3']:.4f}")
+        print("===========================================")
             
 if __name__ == "__main__":
     main()
